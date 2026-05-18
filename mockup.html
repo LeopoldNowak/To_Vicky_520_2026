@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>520 电子情书｜原图版</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#f6b4c1}body{display:grid;place-items:center}.stage{width:min(100vw,470px);height:100vh;max-height:calc(100vw * 16 / 9);position:relative;background:#f6b4c1;cursor:pointer}.page{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:translateX(8%);transition:.45s ease}.page.active{opacity:1;transform:translateX(0)}.hint{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.55);backdrop-filter:blur(10px);border-radius:999px;padding:7px 12px;color:#9d4959;font:13px/1.2 system-ui,"PingFang SC",sans-serif}.btns{position:fixed;right:12px;top:10px;display:flex;gap:8px}.btns button{border:0;border-radius:999px;background:rgba(255,255,255,.6);padding:8px 10px;color:#9d4959}
+</style>
+</head>
+<body>
+<div class="hint">原图版：模板完全等于生成图，但图片内文字不可单独编辑</div>
+<div class="btns"><button id="prev">上一页</button><button id="next">下一页</button></div>
+<div class="stage" id="stage"></div>
+<script>
+const imgs=[1,2,3,4,5,6].map(n=>`./assets/mockups/page${n}.png`);let cur=0;const stage=document.getElementById('stage');stage.innerHTML=imgs.map((src,i)=>`<div class="page ${i===0?'active':''}" style="background-image:url('${src}')"></div>`).join('');const pages=[...document.querySelectorAll('.page')];function go(n){pages[cur].classList.remove('active');cur=(n+pages.length)%pages.length;pages[cur].classList.add('active')}function next(){go(cur+1)}function prev(){go(cur-1)}stage.onclick=next;document.getElementById('next').onclick=e=>{e.stopPropagation();next()};document.getElementById('prev').onclick=e=>{e.stopPropagation();prev()};document.onkeydown=e=>{if(e.key==='ArrowRight'||e.key===' ')next();if(e.key==='ArrowLeft')prev()};
+</script>
+</body>
+</html>
